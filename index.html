@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="so">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Natiijada Ardayda Dugsiga Sare</title>
+  <style>
+    :root{
+      --bg:#2563eb;
+      --blue:#1677ff;
+      --card-bg:#fff;
+      --text:#1e293b;
+      --muted:#64748b;
+      --accent:#e6f0ff;
+      --border:#e5e7eb;
+    }
+    body{margin:0;font-family:system-ui,Roboto,Inter,sans-serif;background:#f5f7fb;color:var(--text)}
+    .appbar{background:var(--bg);color:#fff;padding:.8rem 1rem;font-weight:600}
+    .wrap{max-width:980px;margin:1.5rem auto;padding:0 1rem}
+    .card{background:var(--card-bg);border:1px solid var(--border);border-radius:14px;box-shadow:0 4px 14px rgba(0,0,0,.08);padding:1.5rem}
+    h2{margin:0 0 1rem;font-size:1.3rem;text-align:center}
+    .form{display:flex;justify-content:center;gap:.6rem;flex-wrap:wrap}
+    .input{padding:.8rem 1rem;border:2px solid var(--border);border-radius:10px;min-width:250px;font-size:1rem}
+    .btn{padding:.85rem 1.3rem;border-radius:10px;border:0;background:var(--bg);color:#fff;font-weight:600;cursor:pointer}
+    table{width:100%;border-collapse:collapse;margin-top:1rem}
+    td,th{padding:.6rem;border-bottom:1px solid #e2e8f0;text-align:left}
+    th{background:#f1f5f9}
+    .result h3{margin:0 0 1rem;color:var(--bg)}
+    .fail{color:#dc2626;font-weight:700}
+    .pass{color:#16a34a;font-weight:700}
+    /* header school */
+    .school-header{background:#fff;text-align:center;padding:1.5rem 1rem}
+    .school-header img{
+      width:350px;
+      height:100px;
+      object-fit:contain;
+      margin-bottom:.8rem;
+    }
+    .school-header h1{margin:0;font-size:1.8rem;color:#111827;font-weight:700}
+    .school-header h2{margin:.4rem 0 0;font-size:1.5rem;color:#2563eb;font-weight:600}
+    .school-header h3{margin:.2rem 0 0;font-size:1.2rem;color:#111827;font-weight:500}
+    .result{
+      background:#111827;
+      color:#fff;
+      border-radius:10px;
+      padding:1.2rem;
+      margin-top:1.2rem;
+    }
+  </style>
+</head>
+<body>
+  <div class="appbar">📘 Natiijada Ardayda Dugsiga Sare</div>
+
+  <!-- header school with logo -->
+  <header class="school-header">
+    <img src="https://i.ibb.co/PJF84Sx/20250830-122038.png" alt="School Logo" />
+    <h1>IQRA PRIMARY & SECONDARY SCHOOL</h1>
+    <h2>مدرسة إقراء الأساسية والثانوية</h2>
+    <h3>Iqra Primary and Secondary School</h3>
+  </header>
+
+  <main class="wrap">
+    <div class="card">
+      <h2>Geli Rool Lambar</h2>
+      <form class="form" onsubmit="return handleSearch(event)">
+        <input class="input" id="roll" name="roll" type="text" placeholder="Tusaale 25624066" required />
+        <button class="btn" type="submit">Raadi</button>
+      </form>
+      <div id="result" class="result"></div>
+    </div>
+  </main>
+
+  <script>
+const students = [
+  { id: 'B202501', name: 'Muse Aweis Haji Nor', total: 70, decision: 'Gudbay' },
+  { id: 'B202502', name: 'Abdisalam Aweis Haji Nor', total: 79, decision: 'Gudbay' },
+  { id: 'B202503', name: 'Mohamed Hussen Mohamed', total: 60, decision: 'Haray' },
+  { id: 'B202404', name: 'Imran Adan Hassan', total: 71, decision: 'Gudbay' },
+  { id: 'B202005', name: 'Abdimalik Ali Isxaq', total: 50, decision: 'Haray' },
+  { id: 'B202306', name: 'Hassan Abukar Ali', total: 74, decision: 'Gudbay' },
+  { id: 'B202707', name: 'Aniso Ayanle Mohamed', total: 92, decision: 'Gudbay' },
+  { id: 'B202308', name: 'ayan Ahmed Mohamed', total: 66, decision: 'Haray' },
+  { id: 'B2021009', name: 'Lul Hussein Mohamed', total: 98, decision: 'Gudbay' },
+  { id: 'B2029010', name: 'Ardo Mohamed Hassan', total: 97, decision: 'Gudbay' },
+  { id: 'B2028011', name: 'Abdifatah Mohamed Hassan', total: 93, decision: 'Gudbay' },
+  { id: 'B2029012', name: 'Hanad Abdirahman Mohamed', total: 100, decision: 'Gudbay' }
+];
+
+const subjects = [
+  { name: 'Carabi' },
+  { name: 'Tarbiyo' },
+  { name: 'Soomaali' },
+  { name: 'Ingiriis' }
+];
+
+function handleSearch(e){
+  e.preventDefault();
+  const roll = document.getElementById('roll').value.trim();
+  const box = document.getElementById('result');
+  if(!roll){
+    box.innerHTML = "";
+    return false;
+  }
+  const student = students.find(s => s.id === roll);
+  if(!student){
+    box.innerHTML = `<p class="fail">⚠ ID waa mid qaldan. <br> Fadlan iska hubi.<br> Waxaad gelisay: <b>${roll}</b></p>`;
+    return false;
+  }
+  let perSubject = Math.round(student.total / subjects.length);
+  let rows = subjects.map(sub => 
+    `<tr><td>${sub.name}</td><td>${perSubject} / 25</td></tr>`).join('');
+  box.innerHTML = `
+    <h3>${student.name}</h3>
+    <p><b>ID:</b> ${student.id}</p>
+    <p><b>Totalka:</b> ${student.total}</p>
+    <p><b>Go'aan:</b> <span class="${student.decision==='Dhacay'?'fail':'pass'}">${student.decision}</span></p>
+    <table>
+      <tr><th>Maaddo</th><th>Dhibco (25)</th></tr>
+      ${rows}
+    </table>
+  `;
+  return false;
+}
+  </script>
+</body>
+</html>
